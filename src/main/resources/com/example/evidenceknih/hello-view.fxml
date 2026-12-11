@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="340.0" prefWidth="550.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.evidenceknih.HelloController">
+    <MenuBar>
+        <Menu text="Soubor" />
+        <Menu text="Nápověda" />
+    </MenuBar>
+
+    <HBox alignment="CENTER">
+        <padding>
+            <Insets bottom="10.0" top="10.0" />
+        </padding>
+        <Label text="Nová kniha">
+            <font>
+                <Font name="System Bold" size="18.0" />
+            </font>
+        </Label>
+    </HBox>
+
+    <GridPane hgap="15.0" vgap="10.0">
+        <padding>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="5.0" />
+        </padding>
+        <columnConstraints>
+            <ColumnConstraints minWidth="100.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+
+        <Label text="Název knihy:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="tfNazev" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Autor:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="tfAutor" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Rok vydání:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="tfRok" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Poznámka:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <TextArea fx:id="taPoznamka" prefRowCount="3" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <HBox alignment="CENTER" spacing="15.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+            <Button onAction="#onUlozitClick" prefWidth="100.0" text="Uložit" />
+            <Button onAction="#onVymazatClick" prefWidth="100.0" text="Vymazat" />
+            <Button onAction="#onKonecClick" prefWidth="100.0" text="Konec" />
+        </HBox>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+
+    <HBox>
+        <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="10.0" />
+        </padding>
+        <Label fx:id="lblStav" style="-fx-text-fill: darkgreen;" text="" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="lblPocet" text="Uloženo knih: 0" />
+    </HBox>
+</VBox>
